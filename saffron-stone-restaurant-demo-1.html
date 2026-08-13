@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Saffron & Stone — a premium modern Indian restaurant demo website.">
+<title>Saffron & Stone | Modern Indian Kitchen</title>
+<style>
+:root{
+  --bg:#0d0d0d; --card:#171717; --text:#f5f0e8; --muted:#aaa39a;
+  --accent:#d8a85b; --accent2:#f0c982; --line:#2a2825; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(92%,var(--max));margin:auto}
+nav{position:fixed;top:0;width:100%;z-index:20;background:rgba(13,13,13,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Georgia,serif;font-size:1.35rem;letter-spacing:1.5px}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:28px;color:#d8d3ca;font-size:.92rem}
+.links a:hover{color:var(--accent)}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:1.5rem}
+.hero{min-height:92vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;
+background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.78)),radial-gradient(circle at 50% 20%,#60431f 0,#20180f 32%,#0d0d0d 70%)}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 100px,rgba(255,255,255,.018) 101px 102px)}
+.hero-content{position:relative;padding:120px 0 70px}
+.eyebrow{text-transform:uppercase;letter-spacing:4px;color:var(--accent2);font-size:.75rem;font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(3.2rem,8vw,6.8rem);line-height:.98;font-weight:500;margin:22px auto;max-width:900px}
+.hero p{max-width:650px;margin:0 auto 32px;color:#c5beb4;font-size:1.05rem}
+.btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn{padding:13px 23px;border:1px solid var(--accent);border-radius:999px;font-weight:700;font-size:.9rem;transition:.25s}
+.btn.primary{background:var(--accent);color:#17120b}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(216,168,91,.18)}
+section{padding:100px 0}
+.section-head{text-align:center;margin-bottom:45px}
+.section-head h2{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.3rem);font-weight:500}
+.section-head p{color:var(--muted);margin-top:10px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.fake-photo{min-height:480px;border-radius:24px;background:
+radial-gradient(circle at 60% 35%,rgba(255,205,121,.5),transparent 18%),
+radial-gradient(circle at 35% 70%,rgba(125,61,23,.7),transparent 25%),
+linear-gradient(135deg,#2d1d11,#9c6732 48%,#21150d);position:relative;overflow:hidden}
+.fake-photo:after{content:"SIGNATURE";position:absolute;right:25px;bottom:20px;color:rgba(255,255,255,.25);letter-spacing:5px}
+.about h3{font-family:Georgia,serif;font-size:2.4rem;font-weight:500;margin:12px 0 18px}
+.about p{color:var(--muted);margin-bottom:18px}
+.stats{display:flex;gap:30px;margin-top:28px}
+.stat strong{display:block;color:var(--accent2);font:2rem Georgia,serif}
+.stat span{font-size:.78rem;color:var(--muted)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:25px;transition:.25s}
+.item:hover{transform:translateY(-5px);border-color:#4a3b27}
+.item-top{display:flex;justify-content:space-between;gap:12px}
+.item h3{font-family:Georgia,serif;font-size:1.3rem}
+.price{color:var(--accent2);font-weight:700}
+.item p{color:var(--muted);font-size:.88rem;margin-top:9px}
+.badge{display:inline-block;margin-top:18px;color:var(--accent);font-size:.68rem;text-transform:uppercase;letter-spacing:1.5px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{padding:27px;background:#121212;border:1px solid var(--line);border-radius:18px}
+.stars{color:var(--accent);letter-spacing:3px}
+.review p{color:#c6c0b8;margin:16px 0}
+.review b{font-size:.85rem}
+.cta{margin-top:20px;border:1px solid #4b3b25;border-radius:28px;padding:55px;text-align:center;background:radial-gradient(circle at center,#2a1d0f,#121212 65%)}
+.cta h2{font:2.6rem Georgia,serif;margin-bottom:12px}
+.cta p{color:var(--muted);margin-bottom:24px}
+footer{padding:35px 0;border-top:1px solid var(--line);color:#888;font-size:.82rem}
+.footer{display:flex;justify-content:space-between;gap:20px}
+@media(max-width:800px){
+ .links{display:none}.menu-btn{display:block}
+ .about{grid-template-columns:1fr}.fake-photo{min-height:320px}
+ .menu-grid,.reviews{grid-template-columns:1fr}
+ section{padding:75px 0}.stats{justify-content:space-between}
+ .footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<nav>
+ <div class="container nav">
+  <a class="logo" href="#">SAFFRON <span>&</span> STONE</a>
+  <div class="links">
+   <a href="#about">Our Story</a><a href="#menu">Menu</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+  </div>
+  <button class="menu-btn" aria-label="Open menu">☰</button>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="container hero-content">
+  <div class="eyebrow">Modern Indian Kitchen · Kota</div>
+  <h1>Tradition, plated beautifully.</h1>
+  <p>A contemporary Indian dining experience built around bold spices, seasonal ingredients and recipes worth remembering.</p>
+  <div class="btns">
+   <a class="btn primary" href="#menu">Explore the Menu</a>
+   <a class="btn" href="#contact">Reserve a Table</a>
+  </div>
+ </div>
+</header>
+
+<section id="about">
+ <div class="container about">
+  <div class="fake-photo" aria-label="Decorative restaurant food image"></div>
+  <div>
+   <div class="eyebrow">Our Story</div>
+   <h3>Old recipes. New point of view.</h3>
+   <p>At Saffron & Stone, we take the comfort of Indian home cooking and give it a refined, modern expression.</p>
+   <p>From slow-cooked classics to playful small plates, every dish is prepared with patience, warmth and a little imagination.</p>
+   <div class="stats">
+    <div class="stat"><strong>12+</strong><span>Years of craft</span></div>
+    <div class="stat"><strong>4.9</strong><span>Guest rating</span></div>
+    <div class="stat"><strong>30+</strong><span>Signature dishes</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="menu">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">Chef's Selection</div><h2>A taste of our table</h2><p>A sample menu — replace these dishes with your client's real menu.</p></div>
+  <div class="menu-grid">
+   <article class="item"><div class="item-top"><h3>Smoked Paneer Tikka</h3><span class="price">₹329</span></div><p>Charred paneer, kasundi glaze, coriander and a touch of smoked chilli.</p><span class="badge">Vegetarian</span></article>
+   <article class="item"><div class="item-top"><h3>Saffron Butter Chicken</h3><span class="price">₹449</span></div><p>Silky tomato gravy, saffron, fenugreek and tender tandoori chicken.</p><span class="badge">Chef's favourite</span></article>
+   <article class="item"><div class="item-top"><h3>Truffle Dal Makhani</h3><span class="price">₹349</span></div><p>Black lentils slow-cooked overnight with cream and subtle truffle aroma.</p><span class="badge">Signature</span></article>
+   <article class="item"><div class="item-top"><h3>Burnt Garlic Naan</h3><span class="price">₹129</span></div><p>Clay-oven naan finished with garlic, butter and fresh coriander.</p><span class="badge">From the tandoor</span></article>
+   <article class="item"><div class="item-top"><h3>Mango Chilli Prawns</h3><span class="price">₹529</span></div><p>Juicy prawns, raw mango, chilli and toasted curry leaves.</p><span class="badge">Seasonal</span></article>
+   <article class="item"><div class="item-top"><h3>Gulab Jamun Tres Leches</h3><span class="price">₹249</span></div><p>Soft gulab jamun, cardamom milk cake and pistachio crumble.</p><span class="badge">Dessert</span></article>
+  </div>
+ </div>
+</section>
+
+<section id="reviews">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">Guest Notes</div><h2>Made for memorable evenings.</h2></div>
+  <div class="reviews">
+   <article class="review"><div class="stars">★★★★★</div><p>“Beautiful interiors, thoughtful plating and genuinely delicious food. The butter chicken was outstanding.”</p><b>— Riya M.</b></article>
+   <article class="review"><div class="stars">★★★★★</div><p>“A perfect place for a date night. Everything felt premium without being pretentious.”</p><b>— Arjun S.</b></article>
+   <article class="review"><div class="stars">★★★★★</div><p>“The service was warm and the desserts were incredible. Definitely coming back.”</p><b>— Neha K.</b></article>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="cta">
+   <div class="eyebrow">Come hungry</div>
+   <h2>Your table is waiting.</h2>
+   <p>Open daily · 12:00 PM – 11:00 PM · Kota, Rajasthan</p>
+   <div class="btns">
+    <a class="btn primary" href="tel:+919876543210">Call to Reserve</a>
+    <a class="btn" href="https://wa.me/919876543210">WhatsApp Us</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container footer">
+  <span>© 2026 Saffron & Stone. Demo website.</span>
+  <span>Designed as a reusable business template.</span>
+ </div>
+</footer>
+</body>
+</html>
